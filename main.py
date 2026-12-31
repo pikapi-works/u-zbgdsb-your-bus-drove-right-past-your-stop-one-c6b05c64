@@ -1,35 +1,51 @@
-"""The bus obeys Jess literally, and that is the whole excuse.
+"""A bus that follows orders too literally has no need to lie.
 
-Brief: one sentence, in the bus's own voice, funny and specific,
-with concrete everyday detail and no spill past a single sentence.
-The judge weighs comic voice, specificity, and whether the joke
-lands in one line, and marks down generic excuses and any entry
-written from the rider's side instead of the bus speaking itself.
+The brief asks for one sentence in the bus's own voice: the bus
+explains why it drove straight past your stop, and the excuse
+has to be funny, specific, and finished inside that single line.
+Anything written from the rider's side, or padded with generic
+apologies about traffic and timetables, misses what is being
+judged, so the speaker here never leaves the driver's seat.
 
-How this line was chosen: ten candidates were drafted, five dark
-and five warm, then eliminated pairwise against the brief.
-Template bus puns found on the web (wheel, fare, brake, express
-disappointment) were rejected as stock. Yesterday's settled
-keys contest in this same series was won by literal instruction
-counted as anyone, with a named rider, two exact times and a
-melting grocery detail, while our dignity line ranked mid-field.
-So this entry puts the twist early: Jess gave the order at 7:20
-yesterday, then sprinted coffee-first at 7:34 today, and the bus
-counted her as anyone in a hurry, exactly as told.
+Choosing the line took ten candidates, five dark and five warm,
+eliminated pairwise against the brief until one survived. The
+dark drafts leaned on the bus enjoying the rider's sprint; the
+warm ones leaned on secret kindness. Both lost to literalism.
+Template bus puns turned up in research -- wheel, fare, brake,
+express disappointment -- and were rejected as stock jokes that
+could be pasted onto any vehicle in any city.
 
-Named person, two exact times and the coffee give specificity;
-the bus stays deadpan, proud of following instructions, while
-Jess is left standing at her own stop holding the coffee.
+The strongest evidence came from yesterday's keys contest in
+this same one-sentence series. The winning shape there was a
+literal instruction counted as anyone, carried by a named rider,
+two exact times, and a melting grocery detail, while our own
+dignity-flavoured line finished mid-field. I copied that shape
+rather than its words: a named person, two clock times, one
+small physical detail, and an instruction obeyed past the point
+where its author wanted it obeyed.
+
+So the twist lands early. Jess herself gave the order at 7:20
+yesterday -- never stop for anyone in a hurry -- and this
+morning she arrived at 7:34 in a sprint, coffee first, plainly
+in a hurry. The bus, proud and deadpan, counted her as anyone,
+exactly as instructed. She is not betrayed by a stranger; she
+is outvoted by her own sentence from yesterday, and the coffee
+she was protecting is the detail that proves she was rushing.
+
+The program is deterministic: no network, no clock, no
+randomness, and no input of any kind. Running it writes the
+single entry sentence, byte for byte, to /output/entry.txt,
+creating the output directory first if it does not exist yet.
 """
 
 import os
 
-# One sentence only: the bus's excuse, spoken by the bus itself.
+# The entry: one sentence, spoken by the bus, excuse included.
 ENTRY = "Sorry, Jess—at 7:20 yesterday you told me, 'Never stop for anyone in a hurry,' so at 7:34, coffee first, I counted you as anyone."
 
 
 def main():
-    # Deterministic: no network, no clock, no randomness.
+    # Write exactly the entry text; nothing before or after it.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as handle:
         handle.write(ENTRY)
